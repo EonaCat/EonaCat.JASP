@@ -1,0 +1,88 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>.netstandard2.1; net8.0; net4.8;</TargetFrameworks>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+	<LangVersion>latest</LangVersion>
+    <Authors>EonaCat (Jeroen Saey)</Authors>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <Company>EonaCat (Jeroen Saey)</Company>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageProjectUrl>https://www.nuget.org/packages/EonaCat.Logger/</PackageProjectUrl>
+    <Description>EonaCat.JASP is Just Another Socket Package</Description>
+    <PackageReleaseNotes>Public release version</PackageReleaseNotes>
+    <Copyright>EonaCat (Jeroen Saey)</Copyright>
+    <PackageTags>EonaCat;TCP;UDP;Speed;Sockets;Jeroen;Saey</PackageTags>
+    <PackageIconUrl />
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0</FileVersion>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+    <Title>EonaCat.JASP</Title>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+	<PropertyGroup>
+		<EVRevisionFormat>1.0.0+{chash:10}.{c:ymd}</EVRevisionFormat>
+		<EVDefault>true</EVDefault>
+		<EVInfo>true</EVInfo>
+		<EVTagMatch>v[0-9]*</EVTagMatch>
+		<EVRemoveTagV>true</EVRemoveTagV>
+		<EVVcs>git</EVVcs>
+		<EVCheckAllAttributes>true</EVCheckAllAttributes>
+		<EVShowRevision>true</EVShowRevision>
+	</PropertyGroup>
+
+    <PropertyGroup>
+      <Version>$(GeneratedVersion)</Version>
+    </PropertyGroup>
+
+    <Target Name="EVPack" BeforeTargets="Pack">
+      <Message Text="EVPack: Forcing NuGet Version = $(GeneratedVersion)" Importance="High" />
+      <PropertyGroup>
+        <Version>$(GeneratedVersion)</Version>
+      </PropertyGroup>
+    </Target>
+
+	<ItemGroup>
+    <None Remove="icon.png" />
+    <None Include="..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="icon.png">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EonaCat.Versioning" Version="1.2.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+	  <PackageReference Include="EonaCat.Versioning.Helpers" Version="1.0.2" />
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.2" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="System.Threading.Channels" Version="10.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="LICENSE.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Update="README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+</Project>
